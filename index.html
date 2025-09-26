@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sonal Betageri — UI/UX Designer</title>
+    <style>
+      /* Premium typography-focused design */
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700;9..144,800;9..144,900&family=JetBrains+Mono:wght@300;400;500;600&display=swap');
+      
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      
+      :root {
+        --text-primary: #0f0f0f;
+        --text-secondary: #6b6b6b;
+        --text-tertiary: #a3a3a3;
+        --accent: #2563eb;
+        --accent-light: #3b82f6;
+        --background: #fefefe;
+        --surface: #f8f9fa;
+        --border: #e5e7eb;
+        --border-light: #f3f4f6;
+      }
+      
+      body {
+        background: var(--background);
+        color: var(--text-primary);
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        line-height: 1.7;
+        font-weight: 400;
+        letter-spacing: -0.011em;
+        font-size: 16px;
+        overflow-x: hidden;
+      }
+      
+      html {
+        scroll-behavior: smooth;
+      }
+      
+      .display-large {
+        font-family: 'Fraunces', Georgia, serif;
+        font-size: clamp(3rem, 8vw, 6rem);
+        font-weight: 300;
+        line-height: 0.95;
+        letter-spacing: -0.04em;
+        font-optical-sizing: auto;
+      }
+      
+      .display-medium {
+        font-family: 'Fraunces', Georgia, serif;
+        font-size: clamp(2rem, 6vw, 3.5rem);
+        font-weight: 400;
+        line-height: 1.1;
+        letter-spacing: -0.03em;
+      }
+      
+      .headline {
+        font-family: 'Inter', sans-serif;
+        font-size: clamp(1.25rem, 3vw, 1.75rem);
+        font-weight: 600;
+        line-height: 1.3;
+        letter-spacing: -0.02em;
+      }
+      
+      .body-large {
+        font-family: 'Inter', sans-serif;
+        font-size: 18px;
+        font-weight: 400;
+        line-height: 1.7;
+        letter-spacing: -0.011em;
+      }
+      
+      .body-medium {
+        font-family: 'Inter', sans-serif;
+        font-size: 16px;
+        font-weight: 400;
+        line-height: 1.6;
+        letter-spacing: -0.008em;
+      }
+      
+      .body-small {
+        font-family: 'Inter', sans-serif;
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 1.5;
+        letter-spacing: -0.006em;
+      }
+      
+      .mono {
+        font-family: 'JetBrains Mono', 'SF Mono', Monaco, monospace;
+        font-size: 13px;
+        font-weight: 400;
+        letter-spacing: 0;
+      }
+      
+      .nav-container {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background: rgba(254, 254, 254, 0.85);
+        backdrop-filter: blur(20px) saturate(180%);
+        border-bottom: 1px solid var(--border-light);
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      
+      .nav-inner {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 32px;
+      }
+      
+      .logo-section {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+      
+      .logo-mark {
+        width: 32px;
+        height: 32px;
+        background: var(--text-primary);
+        border-radius: 2px;
+        position: relative;
+      }
+      
+      .logo-mark::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 12px;
+        height: 12px;
+        background: var(--background);
+        border-radius: 1px;
+      }
+      
+      .logo-text {
+        font-family: 'Inter', sans-serif;
+        font-size: 18px;
+        font-weight: 500;
+        letter-spacing: -0.02em;
+        color: var(--text-primary);
+      }
+      
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      
+      .nav-links a {
+        text-decoration: none;
+        color: var(--text-secondary);
+        transition: all 0.3s ease;
+        padding: 8px 16px;
+        border-radius: 6px;
+        font-size: 15px;
+        font-weight: 400;
+        letter-spacing: -0.01em;
+      }
+      
+      .nav-links a:hover {
+        color: var(--text-primary);
+        background: var(--surface);
+      }
+      
+      .hero-section {
+        min-height: 90vh;
+        display: flex;
+        align-items: center;
+        padding: 120px 32px 80px;
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+      
+      .hero-content {
+        max-width: 800px;
+      }
+      
+      .hero-eyebrow {
+        color: var(--text-tertiary);
+        margin-bottom: 16px;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+      }
+      
+      .hero-title {
+        color: var(--text-primary);
+        margin-bottom: 32px;
+        font-variation-settings: 'opsz' 144;
+      }
+      
+      .hero-description {
+        color: var(--text-secondary);
+        margin-bottom: 48px;
+        max-width: 600px;
+      }
+      
+      .hero-cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 0;
+        color: var(--accent);
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 16px;
+        letter-spacing: -0.01em;
+        border-bottom: 1px solid transparent;
+        transition: all 0.3s ease;
+      }
+      
+      .hero-cta:hover {
+        border-bottom-color: var(--accent);
+        gap: 12px;
+      }
+      
+      .hero-image-container {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding-left: 80px;
+      }
+      
+      .hero-image {
+        width: 100%;
+        max-width: 360px;
+        height: 480px;
+        object-fit: cover;
+        border-radius: 4px;
+        border: 1px solid var(--border);
+        filter: grayscale(100%);
+        transition: all 0.4s ease;
+      }
+      
+      .hero-image:hover {
+        filter: grayscale(0%);
+      }
+      
+      .work-section {
+        padding: 160px 32px;
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+      
+      .section-header {
+        margin-bottom: 80px;
+        max-width: 600px;
+      }
+      
+      .section-number {
+        color: var(--text-tertiary);
+        margin-bottom: 16px;
+      }
+      
+      .section-title {
+        color: var(--text-primary);
+        margin-bottom: 24px;
+      }
+      
+      .section-description {
+        color: var(--text-secondary);
+      }
+      
+      .work-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 80px;
+      }
+      
+      .work-item {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 80px;
+        align-items: start;
+        padding: 60px 0;
+        border-bottom: 1px solid var(--border-light);
+      }
+      
+      .work-item:last-child {
+        border-bottom: none;
+      }
+      
+      .work-content {
+        padding-top: 8px;
+      }
+      
+      .work-meta {
+        color: var(--text-tertiary);
+        margin-bottom: 16px;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+      }
+      
+      .work-title {
+        color: var(--text-primary);
+        margin-bottom: 24px;
+      }
+      
+      .work-description {
+        color: var(--text-secondary);
+        margin-bottom: 32px;
+      }
+      
+      .work-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      
+      .tag {
+        padding: 4px 12px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        color: var(--text-secondary);
+        font-size: 13px;
+        font-weight: 400;
+        letter-spacing: -0.005em;
+      }
+      
+      .work-visual {
+        height: 320px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--text-tertiary);
+        position: relative;
+        overflow: hidden;
+      }
+      
+      .work-visual::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(37, 99, 235, 0.1), transparent);
+        transition: left 0.8s ease;
+      }
+      
+      .work-item:hover .work-visual::before {
+        left: 100%;
+      }
+      
+      /* About section */
+      .about-section {
+        padding: 160px 32px;
+        background: var(--surface);
+      }
+      
+      .about-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        gap: 120px;
+        align-items: start;
+      }
+      
+      .about-sidebar {
+        position: sticky;
+        top: 120px;
+      }
+      
+      .about-content {
+        padding-top: 8px;
+      }
+      
+      .about-text {
+        color: var(--text-primary);
+        margin-bottom: 40px;
+      }
+      
+      .about-text p {
+        margin-bottom: 24px;
+      }
+      
+      .about-text p:last-child {
+        margin-bottom: 0;
+      }
+      
+      .skills-section {
+        margin-top: 60px;
+      }
+      
+      .skills-title {
+        color: var(--text-primary);
+        margin-bottom: 24px;
+      }
+      
+      .skills-list {
+        color: var(--text-secondary);
+      }
+      
+      .skills-list li {
+        margin-bottom: 8px;
+        list-style: none;
+        position: relative;
+        padding-left: 16px;
+      }
+      
+      .skills-list li::before {
+        content: '—';
+        position: absolute;
+        left: 0;
+        color: var(--text-tertiary);
+      }
+      
+      .about-image {
+        width: 100%;
+        max-width: 280px;
+        height: 360px;
+        object-fit: cover;
+        border-radius: 4px;
+        border: 1px solid var(--border);
+        filter: grayscale(100%);
+        transition: all 0.4s ease;
+      }
+      
+      .about-image:hover {
+        filter: grayscale(0%);
+      }
+      
+      /* Contact section */
+      .contact-section {
+        padding: 160px 32px 80px;
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+      
+      .contact-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 120px;
+        align-items: start;
+      }
+      
+      .contact-info {
+        padding-top: 8px;
+      }
+      
+      .contact-text {
+        color: var(--text-secondary);
+        margin-bottom: 40px;
+      }
+      
+      .contact-links {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      
+      .contact-link {
+        color: var(--accent);
+        text-decoration: none;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        border-bottom: 1px solid transparent;
+      }
+      
+      .contact-link:hover {
+        border-bottom-color: var(--accent);
+      }
+      
+      .portfolio-cta {
+        margin-top: 40px;
+        padding: 16px 0;
+        border-top: 1px solid var(--border);
+      }
+      
+      .portfolio-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--text-primary);
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 18px;
+        letter-spacing: -0.02em;
+        transition: all 0.3s ease;
+      }
+      
+      .portfolio-link:hover {
+        gap: 12px;
+      }
+      
+      /* Footer */
+      .footer {
+        border-top: 1px solid var(--border);
+        padding: 40px 32px;
+        text-align: center;
+        color: var(--text-tertiary);
+        background: var(--surface);
+      }
+      
+      /* Responsive design */
+      @media (max-width: 1024px) {
+        .hero-section {
+          flex-direction: column;
+          text-align: left;
+          gap: 60px;
+          padding: 80px 24px;
+        }
+        
+        .hero-image-container {
+          padding-left: 0;
+          width: 100%;
+        }
+        
+        .work-item {
+          grid-template-columns: 1fr;
+          gap: 40px;
+        }
+        
+        .about-container {
+          grid-template-columns: 1fr;
+          gap: 60px;
+        }
+        
+        .about-sidebar {
+          position: static;
+        }
+        
+        .contact-grid {
+          grid-template-columns: 1fr;
+          gap: 60px;
+        }
+      }
+      
+      @media (max-width: 768px) {
+        .nav-inner {
+          padding: 0 20px;
+        }
+        
+        .work-section, .about-section, .contact-section {
+          padding-left: 20px;
+          padding-right: 20px;
+        }
+        
+        .nav-links {
+          gap: 4px;
+        }
+        
+        .nav-links a {
+          padding: 6px 12px;
+          font-size: 14px;
+        }
+      }
+      
+      /* Subtle animations */
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(24px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      
+      .animate-in {
+        animation: fadeInUp 0.8s cubic-bezier(0.4, 0, 0.2, 1) both;
+      }
+      
+      .animate-in:nth-child(2) { animation-delay: 0.1s; }
+      .animate-in:nth-child(3) { animation-delay: 0.2s; }
+      .animate-in:nth-child(4) { animation-delay: 0.3s; }
+    </style>
+  </head>
+
+  <body>
+    
+    <!-- Navigation -->
+    <div class="nav-container">
+      <div class="nav-inner">
+        <table width="100%" cellpadding="20" cellspacing="0" border="0">
+          <tr>
+            <td align="left">
+              <div class="logo-section">
+                <a href="#top" class="logo-section" style="text-decoration:none;">
+  <img src="images/sonal-logo.svg"
+       alt="Sonal Betageri logo"
+       width="32" height="32"
+       style="width:32px;height:32px;display:block;object-fit:contain;">
+  <div class="logo-text">Sonal Betageri</div>
+</a>
+              </div>
+            </td>
+            <td align="right">
+              <div class="nav-links">
+                <a href="#work">Work</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+                <a href="assets/sonal-resume.pdf" target="_blank" download>Resume</a>
+              </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- Hero -->
+    <div class="hero-section">
+      <div class="hero-content">
+        <div class="mono hero-eyebrow animate-in">UI/UX Designer</div>
+        <h1 class="display-large hero-title animate-in">Creating inclusive digital experiences for everyone</h1>
+        <div class="body-large hero-description animate-in">
+          Passionate about accessibility-first design and user-centered solutions. Currently finishing my Bachelor's in Experience Architecture at Michigan State University.
+        </div>
+        <a href="#work" class="hero-cta animate-in">
+          View selected work
+          <span>→</span>
+        </a>
+      </div>
+      <div class="hero-image-container animate-in">
+        <img src="./images/hero.jpg" alt="Sonal Betageri" class="hero-image" width="360" height="480" loading="eager" decoding="async">
+      </div>
+    </div>
+
+    <!-- Work -->
+    <a name="work"></a>
+    <div class="work-section">
+      <div class="section-header animate-in">
+        <div class="mono section-number">(01)</div>
+        <h2 class="display-medium section-title">Selected Work</h2>
+        <div class="body-medium section-description">
+          Projects focused on accessibility, inclusive design, and meaningful user experiences.
+        </div>
+      </div>
+      
+      <div class="work-grid">
+        <div class="work-item animate-in">
+          <div class="work-content">
+            <div class="mono work-meta">Education • Accessibility</div>
+            <h3 class="headline work-title">MSU D2L Platform Redesign</h3>
+            <div class="body-medium work-description">
+              Collaborated with students who have disabilities to redesign MSU's learning platform, focusing on accessibility-first design principles and inclusive user experiences that remove barriers for all learners.
+            </div>
+            <div class="work-tags">
+              <span class="tag body-small">User Research</span>
+              <span class="tag body-small">Accessibility Audit</span>
+              <span class="tag body-small">Interface Design</span>
+              <span class="tag body-small">Usability Testing</span>
+            </div>
+          </div>
+          <div class="work-visual" style="height:auto;">
+  <a href="images/d2l-prototype.jpg" target="_blank" rel="noopener">
+    <img
+      src="images/d2l-prototype.jpg"
+      alt="MSU D2L redesign prototype screens: dashboard, tasks view, announcements, and SIS login."
+      loading="lazy" decoding="async"
+      style="width:100%;height:auto;display:block;"
+    >
+  </a>
+</div>
+        </div>
+
+        <div class="work-item animate-in">
+          <div class="work-content">
+            <div class="mono work-meta">Mobile • UX Research</div>
+            <h3 class="headline work-title">Inclusive Mobile Experience</h3>
+            <div class="body-medium work-description">
+              User research and accessibility auditing for better mobile experiences across diverse user groups. Focused on interface optimization and creating adaptive experiences for users with varying abilities.
+            </div>
+            <div class="work-tags">
+              <span class="tag body-small">Mobile Design</span>
+              <span class="tag body-small">User Testing</span>
+              <span class="tag body-small">Inclusive Design</span>
+              <span class="tag body-small">Prototyping</span>
+              <span class="tag body-small">Figma</span>
+            </div>
+          </div>
+          <div class="work-visual" style="height:auto;">
+  <img
+    src="images/figma-prototyping.png"
+    alt="Figma and prototyping work, 2023–2025: mobile wireframes, user flows, Salvation Army app screens, and high-fidelity layouts"
+    loading="lazy" decoding="async"
+    style="width:100%;height:auto;display:block;"
+  >
+</div>
+        </div>
+
+        <div class="work-item animate-in">
+          <div class="work-content">
+            <div class="mono work-meta">Social Impact • Strategy</div>
+            <h3 class="headline work-title">UNICEF Digital Content</h3>
+            <div class="body-medium work-description">
+              Social media strategy and content creation focused on engaging diverse communities and promoting inclusive messaging. Developed content that resonates across cultural and accessibility boundaries.
+            </div>
+            <div class="work-tags">
+              <span class="tag body-small">Content Strategy</span>
+              <span class="tag body-small">Social Media</span>
+              <span class="tag body-small">Community Engagement</span>
+              <span class="tag body-small">Visual Design</span>
+            </div>
+          </div>
+          <div class="work-visual" style="height:auto;">
+  <img
+    src="images/unicef-social.png"
+    alt="UNICEF at MSU social campaign collage"
+    loading="lazy" decoding="async"
+    style="width:100%;height:auto;display:block;"
+  >
+</div>
+</div>
+        </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- About -->
+    <a name="about"></a>
+    <div class="about-section">
+      <div class="about-container">
+        <div class="about-sidebar animate-in">
+          <div class="mono section-number">(02)</div>
+          <h2 class="display-medium section-title">About</h2>
+          <img src="images/sonal-logo.svg"
+     alt="Sonal logo"
+     style="max-width:280px;width:100%;height:auto;display:block;border:1px solid #e5e7eb;border-radius:4px;background:#f8f9fa;padding:8px;">
+        </div>
+        
+        <div class="about-content animate-in">
+          <div class="body-large about-text">
+            <p>I'm a UI/UX Designer passionate about creating inclusive digital experiences that work for everyone. Currently finishing my Bachelor's in Experience Architecture at Michigan State University, where I focus on accessibility-first design and user-centered solutions.</p>
+            
+            <p>My recent project redesigning MSU's D2L platform with students who have disabilities taught me how thoughtful design can remove barriers and create better experiences for all users. I bring a unique blend of creative design skills and practical experience from roles ranging from social media coordination at UNICEF to customer service at Express.</p>
+            
+            <p>Whether I'm conducting user research, creating wireframes, or testing interfaces with screen readers, I'm driven by the belief that good design should be accessible to everyone.</p>
+            
+            <p>I'm fascinated by the intersection of technology and human behavior. I love solving problems through design and creating digital experiences that truly serve their users, especially those who are often overlooked in the design process.</p>
+          </div>
+          
+          <div class="skills-section">
+            <h3 class="headline skills-title">Expertise</h3>
+            <div class="body-medium">
+              <ul class="skills-list">
+                <li>User experience research and design</li>
+                <li>Accessibility auditing and inclusive design</li>
+                <li>Visual design and prototyping</li>
+                <li>Social media strategy and content creation</li>
+                <li>User testing and interface optimization</li>
+                <li>Wireframing and design systems</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contact -->
+    <a name="contact"></a>
+    <div class="contact-section">
+      <div class="contact-grid">
+        <div class="contact-header animate-in">
+          <div class="mono section-number">(03)</div>
+          <h2 class="display-medium section-title">Let's Connect</h2>
+        </div>
+        
+        <div class="contact-info animate-in">
+          <div class="body-medium contact-text">
+            Currently seeking opportunities to apply my UX skills in internships or entry-level roles where I can continue learning and making technology more accessible for diverse communities.
+          </div>
+          
+          <div class="contact-links">
+            <a href="mailto:betageri@msu.edu" class="contact-link body-medium">betageri@msu.edu</a>
+            <a href="mailto:sonalbet15@gmail.com" class="contact-link body-medium">sonalbet15@gmail.com</a>
+            <a href="https://www.linkedin.com/in/sonal-betageri-bbba20247" target="_blank" class="contact-link body-medium">LinkedIn Profile</a>
+            <a href="https://betageri.msu.domains" target="_blank" class="contact-link body-medium">Portfolio Website</a>
+          </div>
+          
+          <div class="portfolio-cta">
+            <a href="https://readymag.website/u1978408053/5801726/" target="_blank" class="portfolio-link">
+              View ReadyMag Portfolio
+              <span>→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <div class="body-small">
+        © <script>document.write(new Date().getFullYear())</script> Sonal Betageri — Designed with accessibility and inclusion in mind
+      </div>
+    </div>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        // Intersection Observer for animations
+        const observer = new IntersectionObserver(function(entries) {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.style.opacity = '1';
+              entry.target.style.transform = 'translateY(0)';
+            }
+          });
+        }, { 
+          threshold: 0.1,
+          rootMargin: '0px 0px -50px 0px'
+        });
+
+        // Apply to animated elements
+        document.querySelectorAll('.animate-in').forEach((el, index) => {
+          el.style.opacity = '0';
+          el.style.transform = 'translateY(24px)';
+          el.style.transition = `opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1) ${index * 0.1}s, transform 0.8s cubic-bezier(0.4, 0, 0.2, 1) ${index * 0.1}s`;
+          observer.observe(el);
+        });
+
+        // Enhanced navbar on scroll
+        window.addEventListener('scroll', function() {
+          const navbar = document.querySelector('.nav-container');
+          if (window.scrollY > 80) {
+            navbar.style.background = 'rgba(254, 254, 254, 0.95)';
+            navbar.style.borderBottomColor = '#e5e7eb';
+          } else {
+            navbar.style.background = 'rgba(254, 254, 254, 0.85)';
+            navbar.style.borderBottomColor = '#f3f4f6';
+          }
+        });
+      });
+    </script>
+
+  </body>
+</html>
